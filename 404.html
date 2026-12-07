@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frame not found — Quinn Allard</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#161616" />
+  <link rel="icon" href="/qallard/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" as="font" type="font/woff2" href="/qallard/fonts/archivo-normal-latin.woff2" crossorigin />
+  <link rel="stylesheet" href="/qallard/fonts.css" />
+  <style>
+    :root { --ground: #161616; --ink: #ececec; --quiet: #9a9a9a; --rule: #2b2b2b; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--ground); color: var(--ink); }
+    body { font-family: 'Archivo', system-ui, sans-serif; display: grid; grid-template-rows: auto 1fr auto; min-height: 100svh; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+    header, footer { padding: 1.25rem clamp(1.25rem, 4vw, 3rem); }
+    header a { text-decoration: none; font-size: 0.95rem; display: inline-block; padding: 0.55rem 0; }
+    .skip { position: fixed; left: 1rem; top: 0; z-index: 9; padding: 0.7rem 1rem; background: var(--ink); color: var(--ground); text-decoration: none; transform: translateY(-120%); }
+    .skip:focus-visible { transform: none; }
+    main { display: flex; flex-direction: column; justify-content: flex-end; padding: 0 clamp(1.25rem, 4vw, 3rem) clamp(2rem, 6vw, 5rem); position: relative; overflow: hidden; }
+    /* An unexposed frame: the 404 is a frame the shutter never opened for. */
+    .frame { position: absolute; inset: clamp(1rem, 3vw, 2.5rem); border: 1px solid var(--rule); }
+    .frame::after { content: ''; position: absolute; inset: 0; background: #0c0c0c; animation: breathe 6s ease-in-out infinite alternate; }
+    @keyframes breathe { from { opacity: 0.55; } to { opacity: 0.2; } }
+    h1 { position: relative; margin: 0; font-weight: 200; font-stretch: 125%; letter-spacing: -0.04em; line-height: 0.95; font-size: clamp(3.2rem, 13vw, 11rem); }
+    .readout { position: relative; display: flex; gap: 0.2rem 1.2rem; flex-wrap: wrap; margin: 1.2rem 0 0.4rem; color: var(--quiet); font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+    p { position: relative; margin: 0; font: italic 400 1.15rem/1.4 'Newsreader', Georgia, serif; color: var(--quiet); }
+    .back { position: relative; display: inline-block; margin-top: 1.6rem; padding: 0.85rem 0; font-size: 1rem; text-decoration: none; background: linear-gradient(currentColor 0 0) left bottom / 100% 1px no-repeat; transition: background-size 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), color 0.4s; width: fit-content; }
+    @media (hover: hover) { .back:hover { background-size: 100% 100%; color: var(--ground); } }
+    .back:focus-visible { background-size: 100% 100%; color: var(--ground); }
+    footer { font-size: 0.85rem; color: var(--quiet); }
+    @media (prefers-reduced-motion: reduce) { .frame::after { animation: none; opacity: 0.35; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the message</a>
+  <header><a href="/qallard/">Quinn Allard</a></header>
+  <main id="main">
+    <div class="frame" aria-hidden="true"></div>
+    <h1>No frame here</h1>
+    <div class="readout" aria-hidden="true"><span>0 s</span><span>ƒ/&#8212;</span><span>ISO &#8212;</span></div>
+    <p>This page was never exposed. The photographs are still where you left them.</p>
+    <a class="back" href="/qallard/">Back to the photographs</a>
+  </main>
+  <footer>&#169; 2026 Quinn Allard</footer>
+</body>
+</html>

@@ -12,10 +12,8 @@
 <meta property="og:image" content="https://snvpt.github.io/qallard/Hero%20Header/hero-aerial.jpg" />
 <meta property="og:url" content="https://snvpt.github.io/qallard/travel.html" />
 <meta name="twitter:card" content="summary_large_image" />
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/archivo-normal-latin.woff2" crossorigin />
+  <link rel="stylesheet" href="fonts.css" />
 
 <style>
   :root {
@@ -505,7 +503,7 @@
     display: none;
   }
   .tweaks.open { display: block; }
-  .tweaks h4 {
+  .tweaks h2 {
     margin: 0 0 14px;
     font-size: 10px;
     letter-spacing: 0.3em;
@@ -574,7 +572,7 @@
   .nav ul { gap: 2rem; }
   .display { font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 200; letter-spacing: -0.035em; font-style: normal; }
   .display em { font-style: normal; }
-  @media (max-width: 720px) { .nav ul li:not(:first-child):not(:last-child) { display: none; } .nav ul { gap: 1.25rem; } }
+  @media (max-width: 720px) { .nav { flex-wrap: wrap; row-gap: 0; font-size: 0.85rem; } .nav ul { width: 100%; justify-content: space-between; gap: 0.5rem; } }
   /* Narrow screens: globe on top, photo panel below it (it used to sit on top of the globe) */
   @media (max-width: 1100px) {
     .stage { min-height: 0; }
@@ -585,8 +583,12 @@
     .photo-panel { grid-column: 1; grid-row: auto; justify-self: center; width: min(520px, 100%); }
   }
 </style>
+  <link rel="canonical" href="https://snvpt.github.io/qallard/travel.html" />
+  <meta name="theme-color" content="#161616" />
+  <link rel="stylesheet" href="site.css" />
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to the content</a>
 
 <canvas id="starfield"></canvas>
 <div class="grain"></div>
@@ -605,7 +607,7 @@
   </ul>
 </nav>
 
-<section class="stage" id="stage">
+<main id="main"><section class="stage" id="stage">
   <div class="globe-wrap">
     <div id="globe"></div>
     <div class="loading">Rendering atlas</div>
@@ -619,7 +621,7 @@
     <aside class="photo-panel" id="photo-panel">
       <div class="pp-head">
         <div class="pp-num" id="pp-num">№ 01 / 44</div>
-        <div class="pp-country" id="pp-country">—</div>
+        <div class="pp-country" id="pp-country">&nbsp;</div>
       </div>
       <div class="pp-frames" id="pp-frames">
         <div class="pp-frame empty" id="pp-frame-0"><span class="pp-label">01</span></div>
@@ -657,13 +659,11 @@
     <div class="n">N</div><div class="s">S</div><div class="e">E</div><div class="w">W</div>
   </div>
   <div class="tick"><span class="dot"></span>LIVE TERMINATOR · UTC <span id="utc">--:--</span></div>
-</section>
-
-
+</section></main>
 
 <!-- Tweaks panel -->
 <div class="tweaks" id="tweaks">
-  <h4>Tweaks <span style="color:var(--ink-fade)">v1</span></h4>
+  <h2>Tweaks <span style="color:var(--ink-fade)">v1</span></h2>
   <div class="row">
     <label>Sepia grade</label>
     <input type="range" id="tw-sepia" min="0" max="0.6" step="0.01" value="0.18">
@@ -1311,50 +1311,50 @@ window.TRAVEL_LOCATIONS = [
 
 <script>
 const PHOTO_MAP = {
-  "Austria":        ["travel/Austria/IMG_8611.JPG","travel/Austria/IMG_8624.JPG","travel/Austria/IMG_8635.JPG","travel/Austria/IMG_8659.JPG"],
-  "Belgium":        ["travel/Belguim/IMG_1246.jpeg","travel/Belguim/IMG_9319.JPG","travel/Belguim/IMG_9367.JPG","travel/Belguim/IMG_9473.JPG"],
-  "Cambodia":       ["travel/Cambodia/IMG_0103.JPG","travel/Cambodia/IMG_0136.JPG","travel/Cambodia/IMG_0203.JPG","travel/Cambodia/IMG_0222.JPG"],
-  "Canada":         ["travel/Canada/4828A850-9C9E-4658-8BB3-2A8F028A9E98.jpg","travel/Canada/4D0FDB79-BA97-495E-8DFB-9EB961938C9D.jpg","travel/Canada/891A4ABC-6A18-4A23-8DD4-9CACF6C58651.jpg","travel/Canada/IMG_0366.jpeg"],
-  "China":          ["travel/China/IMG_1227.JPG","travel/China/IMG_1269.JPG","travel/China/IMG_1325.JPG","travel/China/IMG_1449.JPG"],
-  "Croatia":        ["travel/Croatia/IMG_8352.JPG","travel/Croatia/IMG_8374.JPG","travel/Croatia/IMG_8375.JPG","travel/Croatia/IMG_8391.JPG"],
-  "Czech Republic": ["travel/Czech Republic/IMG_2860.jpeg","travel/Czech Republic/IMG_2867.jpeg","travel/Czech Republic/IMG_2924.jpeg","travel/Czech Republic/IMG_3248.JPG"],
-  "Denmark":        ["travel/Denmark/IMG_9038.JPG","travel/Denmark/IMG_9045.JPG","travel/Denmark/IMG_9047.JPG","travel/Denmark/IMG_9066.JPG"],
-  "England":        ["travel/England/IMG_8811.JPG","travel/England/IMG_8823.JPG","travel/England/IMG_8832.JPG","travel/England/IMG_8860.JPG"],
-  "France":         ["travel/France/IMG_5510.jpeg","travel/France/IMG_5523.jpeg","travel/France/IMG_5526.jpeg","travel/France/IMG_5540.jpeg"],
-  "Germany":        ["travel/Germany/IMG_3059.jpeg","travel/Germany/IMG_3090.jpeg","travel/Germany/IMG_3112.jpeg","travel/Germany/IMG_3148.jpeg"],
-  "Guatemala":      ["travel/Guatemala/fuego-eruption.jpg","travel/Guatemala/santa-catalina-arch.jpg","travel/Guatemala/antigua-tuk-tuk.jpg","travel/Guatemala/antigua-ruins-oculus.jpg"],
-  "Greece":         ["travel/Greece/IMG_8168.JPG","travel/Greece/IMG_8188.JPG","travel/Greece/IMG_8205.JPG","travel/Greece/IMG_8243.JPG"],
-  "Haiti":          ["travel/Haiti/IMG_5564.jpeg","travel/Haiti/IMG_5565.jpeg","travel/Haiti/IMG_5566.jpeg","travel/Haiti/IMG_5567.jpeg"],
-  "Hungary":        ["travel/Hungary/41CFF760-5A54-4AF3-940C-26B9EB8DCAB6.jpg","travel/Hungary/F928F47E-DEAB-4CC5-B76B-F6C97644240D.jpg","travel/Hungary/IMG_8707.JPG","travel/Hungary/IMG_8716.JPG"],
-  "Indonesia":      ["travel/Indonesia/IMG_1047.jpeg","travel/Indonesia/IMG_1112.jpeg","travel/Indonesia/IMG_6492.JPG","travel/Indonesia/IMG_6557.JPG"],
-  "Ireland":        ["travel/Ireland/IMG_0019.JPG","travel/Ireland/IMG_2723.jpeg","travel/Ireland/IMG_2724.jpeg","travel/Ireland/IMG_3005.jpeg"],
-  "Italy":          ["travel/Italy/IMG_5851.jpeg","travel/Italy/IMG_5869.jpeg","travel/Italy/IMG_5887.jpeg","travel/Italy/IMG_5898.jpeg"],
-  "Japan":          ["travel/Japan/IMG_0956.JPG","travel/Japan/IMG_4388.jpeg","travel/Japan/IMG_4436.jpeg","travel/Japan/IMG_4671.JPG"],
-  "Malaysia":       ["travel/Malaysia/IMG_6794.JPG","travel/Malaysia/IMG_6810.JPG","travel/Malaysia/IMG_6835.JPG","travel/Malaysia/IMG_6838.JPG"],
-  "Moldova":        ["travel/Moldova/9727ddbf-9998-4f58-8d2a-ae9459149d8f.jpg","travel/Moldova/IMG_9498.JPG","travel/Moldova/IMG_9504.JPG","travel/Moldova/IMG_9595.JPG"],
-  "Monaco":         ["travel/Monaco/IMG_5556.jpeg","travel/Monaco/IMG_5557.jpeg","travel/Monaco/IMG_5559.jpeg","travel/Monaco/IMG_5566.jpeg"],
-  "Netherlands":    ["travel/Netherlands/IMG_9455.JPG","travel/Netherlands/IMG_9457.JPG","travel/Netherlands/IMG_9458.JPG","travel/Netherlands/IMG_9462.JPG"],
-  "Philippines":    ["travel/Phillipines/IMG_0312.JPG","travel/Phillipines/IMG_0324.JPG","travel/Phillipines/IMG_0368.JPG","travel/Phillipines/IMG_0378.JPG"],
-  "Poland":         ["travel/Poland/IMG_9161.JPG","travel/Poland/IMG_9170.JPG","travel/Poland/IMG_9185.JPG","travel/Poland/IMG_9225.JPG"],
-  "Romania":        ["travel/Romania/IMG_9487.JPG","travel/Romania/IMG_9489.JPG","travel/Romania/IMG_9490.JPG","travel/Romania/IMG_9495.JPG"],
-  "Scotland":       ["travel/Scotland/IMG_8910.JPG","travel/Scotland/IMG_8952.JPG","travel/Scotland/IMG_8959.JPG","travel/Scotland/f6d7ea5a-d634-4368-9c91-1974344f7bdf.jpg"],
-  "Serbia":         ["travel/Serbia/IMG_8283.JPG","travel/Serbia/IMG_8299.JPG","travel/Serbia/IMG_8303.JPG","travel/Serbia/IMG_8320.JPG"],
-  "Singapore":      ["travel/Singapore/IMG_6480.jpeg","travel/Singapore/IMG_6667.JPG","travel/Singapore/IMG_6676.JPG","travel/Singapore/IMG_6689.JPG"],
-  "Slovakia":       ["travel/Slovakia/IMG_8679.JPG","travel/Slovakia/IMG_8680.JPG","travel/Slovakia/IMG_8682.JPG","travel/Slovakia/IMG_8683.JPG"],
-  "Slovenia":       ["travel/Slovenia/IMG_8413.JPG","travel/Slovenia/IMG_8433.JPG","travel/Slovenia/IMG_8481.JPG","travel/Slovenia/IMG_8536.JPG"],
-  "South Korea":    ["travel/South Korea/IMG_1132.JPG","travel/South Korea/IMG_1140.JPG","travel/South Korea/IMG_1157.JPG","travel/South Korea/a9cc56b7-499f-437b-a3dc-d1d538c33b35.jpg"],
-  "Spain":          ["travel/Spain/52A75816-AACD-4EB2-A58E-5093A63C1382.jpg","travel/Spain/IMG_5236.jpeg","travel/Spain/IMG_5360.jpeg","travel/Spain/IMG_5398.jpeg"],
-  "Sri Lanka":      ["travel/Sri Lanka/IMG_0021.jpeg","travel/Sri Lanka/IMG_7390.JPG","travel/Sri Lanka/IMG_7677.JPG","travel/Sri Lanka/IMG_7744.JPG"],
-  "Sweden":         ["travel/Sweden/IMG_9113.JPG","travel/Sweden/IMG_9129.JPG","travel/Sweden/IMG_9139.JPG","travel/Sweden/IMG_9141.JPG"],
-  "Taiwan":         ["travel/Taiwan/IMG_1500.JPG","travel/Taiwan/IMG_1554.JPG","travel/Taiwan/IMG_1579.JPG","travel/Taiwan/IMG_1589.JPG"],
-  "Thailand":       ["travel/Thailand/IMG_6934.JPG","travel/Thailand/IMG_7096.JPG","travel/Thailand/IMG_7172.JPG","travel/Thailand/IMG_7195.JPG"],
-  "Transnistria":   ["travel/Transnistria/7f63663c-ac11-42b0-9983-08900681794d.jpg","travel/Transnistria/IMG_9517.JPG","travel/Transnistria/IMG_9576.JPG","travel/Transnistria/IMG_9583.JPG"],
-  "Turkey":         ["travel/Turkey/IMG_9617.JPG","travel/Turkey/IMG_9627.JPG","travel/Turkey/IMG_9633.JPG","travel/Turkey/IMG_9649.JPG"],
-  "UAE":            ["travel/UAE/IMG_8048.JPG","travel/UAE/IMG_8053.JPG","travel/UAE/IMG_8081.JPG","travel/UAE/IMG_8090.JPG"],
-  "United States":  ["travel/United States/5FCC62B6-9635-4288-B627-567A6E9F264A.JPG","travel/United States/Horseshoe stioll.jpeg","travel/United States/IMG_0800.JPG","travel/United States/IMG_5693.jpeg"],
-  "Vietnam":        ["travel/Vietnam/IMG_0038.JPG","travel/Vietnam/IMG_9830.JPG","travel/Vietnam/IMG_9999.JPG","travel/Vietnam/d23bb145-1856-460e-a67d-c4f99d207327.jpg"],
-  "Mexico":         ["travel/Mexico/IMG_1038.jpeg","travel/Mexico/IMG_1058.jpeg","travel/Mexico/IMG_1070.jpeg","travel/Mexico/IMG_1118.jpeg"],
-  "Vatican City":   ["travel/Vatican City/IMG_9269.JPG","travel/Vatican City/IMG_9275.JPG","travel/Vatican City/IMG_9284.JPG","travel/Vatican City/IMG_9285.JPG"],
+  "Austria":        ["img/travel-austria-img-8611-800.webp","img/travel-austria-img-8624-800.webp","img/travel-austria-img-8635-800.webp","img/travel-austria-img-8659-800.webp"],
+  "Belgium":        ["img/travel-belguim-img-1246-800.webp","img/travel-belguim-img-9319-800.webp","img/travel-belguim-img-9367-800.webp","img/travel-belguim-img-9473-800.webp"],
+  "Cambodia":       ["img/travel-cambodia-img-0103-800.webp","img/travel-cambodia-img-0136-800.webp","img/travel-cambodia-img-0203-800.webp","img/travel-cambodia-img-0222-800.webp"],
+  "Canada":         ["img/travel-canada-4828a850-9c9e-4658-8bb3-2a8f028a9e98-800.webp","img/travel-canada-4d0fdb79-ba97-495e-8dfb-9eb961938c9d-800.webp","img/travel-canada-891a4abc-6a18-4a23-8dd4-9cacf6c58651-800.webp","img/travel-canada-img-0366-800.webp"],
+  "China":          ["img/travel-china-img-1227-800.webp","img/travel-china-img-1269-800.webp","img/travel-china-img-1325-800.webp","img/travel-china-img-1449-800.webp"],
+  "Croatia":        ["img/travel-croatia-img-8352-800.webp","img/travel-croatia-img-8374-800.webp","img/travel-croatia-img-8375-800.webp","img/travel-croatia-img-8391-800.webp"],
+  "Czech Republic": ["img/travel-czech-republic-img-2860-800.webp","img/travel-czech-republic-img-2867-800.webp","img/travel-czech-republic-img-2924-800.webp","img/travel-czech-republic-img-3248-800.webp"],
+  "Denmark":        ["img/travel-denmark-img-9038-800.webp","img/travel-denmark-img-9045-800.webp","img/travel-denmark-img-9047-800.webp","img/travel-denmark-img-9066-800.webp"],
+  "England":        ["img/travel-england-img-8811-800.webp","img/travel-england-img-8823-800.webp","img/travel-england-img-8832-800.webp","img/travel-england-img-8860-800.webp"],
+  "France":         ["img/travel-france-img-5510-800.webp","img/travel-france-img-5523-800.webp","img/travel-france-img-5526-800.webp","img/travel-france-img-5540-800.webp"],
+  "Germany":        ["img/travel-germany-img-3059-800.webp","img/travel-germany-img-3090-800.webp","img/travel-germany-img-3112-800.webp","img/travel-germany-img-3148-800.webp"],
+  "Guatemala":      ["img/travel-guatemala-fuego-eruption-800.webp","img/travel-guatemala-santa-catalina-arch-800.webp","img/travel-guatemala-antigua-tuk-tuk-800.webp","img/travel-guatemala-antigua-ruins-oculus-800.webp"],
+  "Greece":         ["img/travel-greece-img-8168-800.webp","img/travel-greece-img-8188-800.webp","img/travel-greece-img-8205-800.webp","img/travel-greece-img-8243-800.webp"],
+  "Haiti":          ["img/travel-haiti-img-5564-800.webp","img/travel-haiti-img-5565-800.webp","img/travel-haiti-img-5566-800.webp","img/travel-haiti-img-5567-800.webp"],
+  "Hungary":        ["img/travel-hungary-41cff760-5a54-4af3-940c-26b9eb8dcab6-800.webp","img/travel-hungary-f928f47e-deab-4cc5-b76b-f6c97644240d-800.webp","img/travel-hungary-img-8707-800.webp","img/travel-hungary-img-8716-800.webp"],
+  "Indonesia":      ["img/travel-indonesia-img-1047-800.webp","img/travel-indonesia-img-1112-800.webp","img/travel-indonesia-img-6492-800.webp","img/travel-indonesia-img-6557-800.webp"],
+  "Ireland":        ["img/travel-ireland-img-0019-800.webp","img/travel-ireland-img-2723-800.webp","img/travel-ireland-img-2724-800.webp","img/travel-ireland-img-3005-800.webp"],
+  "Italy":          ["img/travel-italy-img-5851-800.webp","img/travel-italy-img-5869-800.webp","img/travel-italy-img-5887-800.webp","img/travel-italy-img-5898-800.webp"],
+  "Japan":          ["img/travel-japan-img-0956-800.webp","img/travel-japan-img-4388-800.webp","img/travel-japan-img-4436-800.webp","img/travel-japan-img-4671-800.webp"],
+  "Malaysia":       ["img/travel-malaysia-img-6794-800.webp","img/travel-malaysia-img-6810-800.webp","img/travel-malaysia-img-6835-800.webp","img/travel-malaysia-img-6838-800.webp"],
+  "Moldova":        ["img/travel-moldova-9727ddbf-9998-4f58-8d2a-ae9459149d8f-800.webp","img/travel-moldova-img-9498-800.webp","img/travel-moldova-img-9504-800.webp","img/travel-moldova-img-9595-800.webp"],
+  "Monaco":         ["img/travel-monaco-img-5556-800.webp","img/travel-monaco-img-5557-800.webp","img/travel-monaco-img-5559-800.webp","img/travel-monaco-img-5566-800.webp"],
+  "Netherlands":    ["img/travel-netherlands-img-9455-800.webp","img/travel-netherlands-img-9457-800.webp","img/travel-netherlands-img-9458-800.webp","img/travel-netherlands-img-9462-800.webp"],
+  "Philippines":    ["img/travel-phillipines-img-0312-800.webp","img/travel-phillipines-img-0324-800.webp","img/travel-phillipines-img-0368-800.webp","img/travel-phillipines-img-0378-800.webp"],
+  "Poland":         ["img/travel-poland-img-9161-800.webp","img/travel-poland-img-9170-800.webp","img/travel-poland-img-9185-800.webp","img/travel-poland-img-9225-800.webp"],
+  "Romania":        ["img/travel-romania-img-9487-800.webp","img/travel-romania-img-9489-800.webp","img/travel-romania-img-9490-800.webp","img/travel-romania-img-9495-800.webp"],
+  "Scotland":       ["img/travel-scotland-img-8910-800.webp","img/travel-scotland-img-8952-800.webp","img/travel-scotland-img-8959-800.webp","img/travel-scotland-f6d7ea5a-d634-4368-9c91-1974344f7bdf-800.webp"],
+  "Serbia":         ["img/travel-serbia-img-8283-800.webp","img/travel-serbia-img-8299-800.webp","img/travel-serbia-img-8303-800.webp","img/travel-serbia-img-8320-800.webp"],
+  "Singapore":      ["img/travel-singapore-img-6480-800.webp","img/travel-singapore-img-6667-800.webp","img/travel-singapore-img-6676-800.webp","img/travel-singapore-img-6689-800.webp"],
+  "Slovakia":       ["img/travel-slovakia-img-8679-800.webp","img/travel-slovakia-img-8680-800.webp","img/travel-slovakia-img-8682-800.webp","img/travel-slovakia-img-8683-800.webp"],
+  "Slovenia":       ["img/travel-slovenia-img-8413-800.webp","img/travel-slovenia-img-8433-800.webp","img/travel-slovenia-img-8481-800.webp","img/travel-slovenia-img-8536-800.webp"],
+  "South Korea":    ["img/travel-south-korea-img-1132-800.webp","img/travel-south-korea-img-1140-800.webp","img/travel-south-korea-img-1157-800.webp","img/travel-south-korea-a9cc56b7-499f-437b-a3dc-d1d538c33b35-800.webp"],
+  "Spain":          ["img/travel-spain-52a75816-aacd-4eb2-a58e-5093a63c1382-800.webp","img/travel-spain-img-5236-800.webp","img/travel-spain-img-5360-800.webp","img/travel-spain-img-5398-800.webp"],
+  "Sri Lanka":      ["img/travel-sri-lanka-img-0021-800.webp","img/travel-sri-lanka-img-7390-800.webp","img/travel-sri-lanka-img-7677-800.webp","img/travel-sri-lanka-img-7744-800.webp"],
+  "Sweden":         ["img/travel-sweden-img-9113-800.webp","img/travel-sweden-img-9129-800.webp","img/travel-sweden-img-9139-800.webp","img/travel-sweden-img-9141-800.webp"],
+  "Taiwan":         ["img/travel-taiwan-img-1500-800.webp","img/travel-taiwan-img-1554-800.webp","img/travel-taiwan-img-1579-800.webp","img/travel-taiwan-img-1589-800.webp"],
+  "Thailand":       ["img/travel-thailand-img-6934-800.webp","img/travel-thailand-img-7096-800.webp","img/travel-thailand-img-7172-800.webp","img/travel-thailand-img-7195-800.webp"],
+  "Transnistria":   ["img/travel-transnistria-7f63663c-ac11-42b0-9983-08900681794d-800.webp","img/travel-transnistria-img-9517-800.webp","img/travel-transnistria-img-9576-800.webp","img/travel-transnistria-img-9583-800.webp"],
+  "Turkey":         ["img/travel-turkey-img-9617-800.webp","img/travel-turkey-img-9627-800.webp","img/travel-turkey-img-9633-800.webp","img/travel-turkey-img-9649-800.webp"],
+  "UAE":            ["img/travel-uae-img-8048-800.webp","img/travel-uae-img-8053-800.webp","img/travel-uae-img-8081-800.webp","img/travel-uae-img-8090-800.webp"],
+  "United States":  ["img/travel-united-states-5fcc62b6-9635-4288-b627-567a6e9f264a-800.webp","img/travel-united-states-horseshoe-stioll-800.webp","img/travel-united-states-img-0800-800.webp","img/travel-united-states-img-5693-800.webp"],
+  "Vietnam":        ["img/travel-vietnam-img-0038-800.webp","img/travel-vietnam-img-9830-800.webp","img/travel-vietnam-img-9999-800.webp","img/travel-vietnam-d23bb145-1856-460e-a67d-c4f99d207327-800.webp"],
+  "Mexico":         ["img/travel-mexico-img-1038-800.webp","img/travel-mexico-img-1058-800.webp","img/travel-mexico-img-1070-800.webp","img/travel-mexico-img-1118-800.webp"],
+  "Vatican City":   ["img/travel-vatican-city-img-9269-800.webp","img/travel-vatican-city-img-9275-800.webp","img/travel-vatican-city-img-9284-800.webp","img/travel-vatican-city-img-9285-800.webp"],
 };
 </script>
 
@@ -1371,7 +1371,7 @@ const PHOTO_MAP = {
   const globeEl = document.getElementById('globe');
   const globe = new window.Globe(globeEl, {
     radius: 1,
-    autoRotate: true,
+    autoRotate: !matchMedia('(prefers-reduced-motion: reduce)').matches,
     rotateSpeed: 0.06
   });
   globe.setLocations(locs);
@@ -1459,7 +1459,7 @@ const PHOTO_MAP = {
   const TWEAK_DEFAULS = /*EDITMODE-BEGIN*/{
     "sepia": 0.3,
     "glow": 1.75,
-    "autoRotate": true,
+    "autoRotate": !matchMedia("(prefers-reduced-motion: reduce)").matches,
     "night": true,
     "arcs": true,
     "grain": true
@@ -1570,7 +1570,7 @@ const PHOTO_MAP = {
       ctx.fill();
     }
     ctx.globalAlpha = 1;
-    requestAnimationFrame(draw);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(draw);
   }
 
   window.addEventListener('resize', resize);

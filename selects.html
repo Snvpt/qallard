@@ -12,9 +12,8 @@
   <meta property="og:image" content="https://snvpt.github.io/qallard/travel/NYC%20%3A%20DC/web/DSC03064.jpg" />
   <meta property="og:url" content="https://snvpt.github.io/qallard/selects.html" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" href="fonts/archivo-normal-latin.woff2" crossorigin />
+  <link rel="stylesheet" href="fonts.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -101,96 +100,25 @@
     .nav-links a.active { color: var(--accent); }
 
     /* ── Liquid glass button ── */
-    .nav-cta::before { display: none !important; }
-    @property --metal-angle {
-      syntax: '<angle>';
-      initial-value: 0deg;
-      inherits: false;
-    }
-
+    /* Liquid glass button: backdrop is refracted by an SVG displacement filter, rim lit by inset shadows */
     .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      border: none;
-      padding: 0.55rem 1.4rem;
-      border-radius: 100px;
-      color: var(--accent) !important;
-      background: rgba(255,255,255,0.04);
-      backdrop-filter: blur(5px) saturate(170%) brightness(1.08);
-      -webkit-backdrop-filter: blur(5px) saturate(170%) brightness(1.08);
-      box-shadow:
-        inset 0 0 0 1px rgba(255,255,255,0.16),
-        inset 0 1px 0 rgba(255,255,255,0.45),
-        inset 0 -1px 0 rgba(255,255,255,0.08),
-        inset 0 0 14px rgba(255,255,255,0.06),
-        0 6px 18px rgba(0,0,0,0.22);
-      text-shadow: 0 1px 6px rgba(0,0,0,0.35);
-      transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out), background 0.4s var(--ease-out);
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      position: relative; isolation: isolate; overflow: hidden; cursor: pointer;
+      border: 0; background: transparent; border-radius: 100px; white-space: nowrap;
+      font-family: 'Archivo', sans-serif; font-weight: 500; text-decoration: none; color: var(--white);
+      transition: transform 0.3s ease, color 0.3s;
     }
-
-    @supports (backdrop-filter: url(#x)) or (-webkit-backdrop-filter: url(#x)) {
-      .nav-cta { backdrop-filter: blur(5px) saturate(170%) brightness(1.08) url(#glass-distortion); }
-    }
-
-    /* Liquid-metal border ring — animated conic gradient masked to a thin edge */
     .nav-cta::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      border-radius: inherit;
-      padding: 1.5px;
-      background: conic-gradient(from var(--metal-angle),
-        #7a7a7a, #f5f5f5, #5c5c5c, #ffffff, #45454a, #e2e2e2, #7a7a7a);
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      animation: metalRotate 5s linear infinite;
-      pointer-events: none;
+      content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+      backdrop-filter: blur(6px) saturate(150%); -webkit-backdrop-filter: blur(6px) saturate(150%);
+      box-shadow: 0 0 8px rgba(0,0,0,0.03), 0 2px 6px rgba(0,0,0,0.08), inset 3px 3px 0.5px -3.5px rgba(255,255,255,0.09), inset -3px -3px 0.5px -3.5px rgba(255,255,255,0.85), inset 1px 1px 1px -0.5px rgba(255,255,255,0.6), inset -1px -1px 1px -0.5px rgba(255,255,255,0.6), inset 0 0 6px 6px rgba(255,255,255,0.12), inset 0 0 2px 2px rgba(255,255,255,0.06), 0 0 12px rgba(0,0,0,0.15);
     }
-
-    @keyframes metalRotate {
-      to { --metal-angle: 360deg; }
+    @supports (backdrop-filter: url(#x)) {
+      .nav-cta::before { backdrop-filter: url(#container-glass); }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      .nav-cta::before { animation: none; }
-    }
-
-    .nav-cta::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      background: linear-gradient(115deg, transparent 25%, rgba(255,255,255,0.28) 42%, transparent 58%);
-      transform: translateX(-130%);
-      transition: transform 0.7s var(--ease-out);
-      pointer-events: none;
-    }
-
-    .nav-cta:hover::after { transform: translateX(130%); }
-
-    .nav-cta:hover {
-      transform: scale(1.04);
-      background: rgba(255,255,255,0.10) !important;
-      box-shadow:
-        inset 0 0 0 1px rgba(255,255,255,0.28),
-        inset 0 1px 0 rgba(255,255,255,0.6),
-        inset 0 0 16px rgba(255,255,255,0.1),
-        0 8px 22px rgba(0,0,0,0.28);
-    }
-
-    /* Pressed-down feel on click, plus a ripple from the click point */
-    .nav-cta:active {
-      transform: scale(0.96) !important;
-      box-shadow:
-        inset 0 2px 6px rgba(0,0,0,0.35),
-        inset 0 1px 3px rgba(0,0,0,0.25) !important;
-      transition: transform 0.12s var(--ease-out), box-shadow 0.12s var(--ease-out) !important;
-    }
+    .nav-cta:hover { transform: scale(1.05); }
+    .nav-cta:active { transform: scale(0.97); transition-duration: 0.12s; }
+    .nav-cta { height: 2.25rem; padding: 0 1.1rem; font-size: 0.88rem; }
 
     .btn-ripple {
       position: absolute;
@@ -506,11 +434,33 @@
     .nav-links a.active { color: var(--white); }
     .shot-caption { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 400; font-stretch: 100%; letter-spacing: 0; }
     .shot-cat { display: none; }
+    .strip-section { min-height: 100svh; }
+    .filter-btn { min-width: 44px; padding-inline: 0.5rem; }
+    @media (max-width: 768px) { .shot img { width: 100%; height: auto; max-height: 78vh; object-fit: contain; } }
+    .shot img { transition: filter 0.5s; }
+    @media (hover: hover) { .shot img:hover { filter: none; } }
+    .shot img:focus-visible { filter: none; }
+    @media (hover: hover) { .filter-btn:hover::after { transform: scaleX(1); } }
     .strip-hint { text-transform: none; letter-spacing: 0; font-size: 0.85rem; }
     .strip-counter { letter-spacing: 0.04em; font-size: 0.85rem; }
   </style>
+  <link rel="canonical" href="https://snvpt.github.io/qallard/selects.html" />
+  <meta name="theme-color" content="#161616" />
+  <link rel="stylesheet" href="site.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to the content</a>
+  <svg style="position:absolute; width:0; height:0; overflow:hidden" aria-hidden="true">
+    <defs>
+      <filter id="container-glass" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.05 0.05" numOctaves="1" seed="1" result="turbulence" />
+        <feGaussianBlur in="turbulence" stdDeviation="2" result="blurredNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="blurredNoise" scale="70" xChannelSelector="R" yChannelSelector="B" result="displaced" />
+        <feGaussianBlur in="displaced" stdDeviation="4" result="finalBlur" />
+        <feComposite in="finalBlur" in2="finalBlur" operator="over" />
+      </filter>
+    </defs>
+  </svg>
 
   <!-- Liquid glass distortion filter, used by .nav-cta -->
   <svg style="position:absolute; width:0; height:0; overflow:hidden" aria-hidden="true">
@@ -546,6 +496,7 @@
     <a href="index.html#contact" class="mobile-cta">Contact</a>
   </div>
 
+  <main id="main">
   <!-- Intro -->
   <header class="selects-intro">
     <h1 class="selects-title">The Selects</h1>
@@ -570,6 +521,7 @@
     <div class="strip-hint">Scroll</div>
     <div class="strip-counter" id="stripCounter"><span class="current">01</span> / <span id="stripTotal">12</span></div>
   </section>
+  </main>
 
   <!-- Footer -->
   <footer>
@@ -577,8 +529,10 @@
     <a href="https://instagram.com/quinstgram" target="_blank" rel="noopener">@quinstgram</a>
   </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="frames.js"></script>
+  <script src="site.js"></script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
   <script>
     gsap.registerPlugin(ScrollTrigger);
 
@@ -694,13 +648,19 @@
 
     function render(cat) {
       const shots = SHOTS.filter(s => cat === 'all' || s.cat === cat);
-      strip.innerHTML = shots.map((s, i) => `
+      strip.innerHTML = shots.map((s, i) => {
+        const f = Frames.find(s.src);
+        const src = f ? f.l : encodeURI(s.src);
+        const set = f ? ` srcset="${f.s} ${f.sw}w, ${f.l} ${f.w}w" sizes="(max-width: 768px) 100vw, 60vw" width="${f.w}" height="${f.h}" style="aspect-ratio:${f.w}/${f.h}"` : '';
+        const ro = Frames.readout(s.src);
+        return `
         <figure class="shot${s.portrait ? ' shot--portrait' : ''}">
-          <img src="${encodeURI(s.src)}" alt="${s.caption}" loading="eager" />
+          <img src="${src}"${set} alt="${s.caption}" loading="${i < 3 ? 'eager' : 'lazy'}" ${i === 0 ? 'fetchpriority="high"' : ''} data-frame data-caption="${s.caption}" role="button" tabindex="0" aria-label="${s.caption}, open viewer" />
           <figcaption class="shot-caption">${s.caption}</figcaption>
+          ${ro ? `<span class="readout" aria-label="Camera settings">${ro}</span>` : ''}
           <span class="shot-cat">${CAT_LABELS[s.cat]}</span>
-        </figure>
-      `).join('');
+        </figure>`;
+      }).join('');
       totalEl.textContent = String(shots.length).padStart(2, '0');
       counterEl.querySelector('.current').textContent = '01';
       buildStrip(shots.length);
@@ -722,8 +682,9 @@
 
       const buildId = ++buildStrip._id;
       const imgs = Array.from(strip.querySelectorAll('img'));
+      // Every frame carries its real width and height, so the strip length is known without waiting for the files.
       const waits = imgs.map(img => new Promise(resolve => {
-        if (img.complete) return resolve();
+        if (img.complete || img.getAttribute('width')) return resolve();
         const done = () => resolve();
         img.addEventListener('load', done, { once: true });
         img.addEventListener('error', done, { once: true });
@@ -770,6 +731,17 @@
       // just after this refresh.
       setTimeout(() => ScrollTrigger.refresh(), 400);
     }
+
+    // Tabbing to an off-screen frame scrolls the page to it instead of shifting the pinned strip.
+    strip.addEventListener('focusin', e => {
+      const fig = e.target.closest('.shot');
+      document.querySelector('.strip-viewport').scrollLeft = 0;
+      if (!fig || !stripTween || !stripTween.scrollTrigger) return;
+      const st = stripTween.scrollTrigger;
+      const dist = Math.max(1, strip.scrollWidth - window.innerWidth + STRIP_END_PADDING);
+      const p = Math.min(Math.max((fig.offsetLeft + fig.offsetWidth / 2 - window.innerWidth / 2) / dist, 0), 1);
+      window.scrollTo({ top: st.start + p * (st.end - st.start), behavior: 'auto' });
+    });
 
     // Filters
     document.getElementById('filters').addEventListener('click', e => {

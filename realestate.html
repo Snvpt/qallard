@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Real Estate Photography in Santa Cruz, CA — Quinn Allard</title>
-  <meta name="description" content="Professional real estate photography in Santa Cruz County — interiors, exteriors, and aerial drone shots. Browse recent listing galleries from Seascape Resort and the Santa Cruz coast." />
+  <meta name="description" content="Interior, exterior and aerial photography for listings in Santa Cruz County. Recent galleries from Seascape Resort and the Santa Cruz coast." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Real Estate Photography in Santa Cruz, CA — Quinn Allard" />
@@ -12,10 +12,8 @@
   <meta property="og:image" content="https://snvpt.github.io/qallard/Hero%20Header/hero-deck.jpg" />
   <meta property="og:url" content="https://snvpt.github.io/qallard/realestate.html" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet" />
-  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/archivo-normal-latin.woff2" crossorigin />
+  <link rel="stylesheet" href="fonts.css" />
   <style>
     /* ── Reset & Base ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -174,96 +172,25 @@
     }
 
     /* ── Liquid glass button ── */
-    .nav-cta::before { display: none !important; }
-    @property --metal-angle {
-      syntax: '<angle>';
-      initial-value: 0deg;
-      inherits: false;
-    }
-
+    /* Liquid glass button: backdrop is refracted by an SVG displacement filter, rim lit by inset shadows */
     .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      border: none;
-      padding: 0.55rem 1.4rem;
-      border-radius: 100px;
-      color: var(--accent) !important;
-      background: rgba(255,255,255,0.04);
-      backdrop-filter: blur(5px) saturate(170%) brightness(1.08);
-      -webkit-backdrop-filter: blur(5px) saturate(170%) brightness(1.08);
-      box-shadow:
-        inset 0 0 0 1px rgba(255,255,255,0.16),
-        inset 0 1px 0 rgba(255,255,255,0.45),
-        inset 0 -1px 0 rgba(255,255,255,0.08),
-        inset 0 0 14px rgba(255,255,255,0.06),
-        0 6px 18px rgba(0,0,0,0.22);
-      text-shadow: 0 1px 6px rgba(0,0,0,0.35);
-      transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out), background 0.4s var(--ease-out);
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      position: relative; isolation: isolate; overflow: hidden; cursor: pointer;
+      border: 0; background: transparent; border-radius: 100px; white-space: nowrap;
+      font-family: 'Archivo', sans-serif; font-weight: 500; text-decoration: none; color: var(--white);
+      transition: transform 0.3s ease, color 0.3s;
     }
-
-    @supports (backdrop-filter: url(#x)) or (-webkit-backdrop-filter: url(#x)) {
-      .nav-cta { backdrop-filter: blur(5px) saturate(170%) brightness(1.08) url(#glass-distortion); }
-    }
-
-    /* Liquid-metal border ring — animated conic gradient masked to a thin edge */
     .nav-cta::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      border-radius: inherit;
-      padding: 1.5px;
-      background: conic-gradient(from var(--metal-angle),
-        #7a7a7a, #f5f5f5, #5c5c5c, #ffffff, #45454a, #e2e2e2, #7a7a7a);
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      animation: metalRotate 5s linear infinite;
-      pointer-events: none;
+      content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+      backdrop-filter: blur(6px) saturate(150%); -webkit-backdrop-filter: blur(6px) saturate(150%);
+      box-shadow: 0 0 8px rgba(0,0,0,0.03), 0 2px 6px rgba(0,0,0,0.08), inset 3px 3px 0.5px -3.5px rgba(255,255,255,0.09), inset -3px -3px 0.5px -3.5px rgba(255,255,255,0.85), inset 1px 1px 1px -0.5px rgba(255,255,255,0.6), inset -1px -1px 1px -0.5px rgba(255,255,255,0.6), inset 0 0 6px 6px rgba(255,255,255,0.12), inset 0 0 2px 2px rgba(255,255,255,0.06), 0 0 12px rgba(0,0,0,0.15);
     }
-
-    @keyframes metalRotate {
-      to { --metal-angle: 360deg; }
+    @supports (backdrop-filter: url(#x)) {
+      .nav-cta::before { backdrop-filter: url(#container-glass); }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      .nav-cta::before { animation: none; }
-    }
-
-    .nav-cta::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      background: linear-gradient(115deg, transparent 25%, rgba(255,255,255,0.28) 42%, transparent 58%);
-      transform: translateX(-130%);
-      transition: transform 0.7s var(--ease-out);
-      pointer-events: none;
-    }
-
-    .nav-cta:hover::after { transform: translateX(130%); }
-
-    .nav-cta:hover {
-      transform: scale(1.04);
-      background: rgba(255,255,255,0.10) !important;
-      box-shadow:
-        inset 0 0 0 1px rgba(255,255,255,0.28),
-        inset 0 1px 0 rgba(255,255,255,0.6),
-        inset 0 0 16px rgba(255,255,255,0.1),
-        0 8px 22px rgba(0,0,0,0.28);
-    }
-
-    /* Pressed-down feel on click, plus a ripple from the click point */
-    .nav-cta:active {
-      transform: scale(0.96) !important;
-      box-shadow:
-        inset 0 2px 6px rgba(0,0,0,0.35),
-        inset 0 1px 3px rgba(0,0,0,0.25) !important;
-      transition: transform 0.12s var(--ease-out), box-shadow 0.12s var(--ease-out) !important;
-    }
+    .nav-cta:hover { transform: scale(1.05); }
+    .nav-cta:active { transform: scale(0.97); transition-duration: 0.12s; }
+    .nav-cta { height: 2.25rem; padding: 0 1.1rem; font-size: 0.88rem; }
 
     .btn-ripple {
       position: absolute;
@@ -821,6 +748,8 @@
     }
 
     .footer-links a {
+      display: inline-block;
+      padding-block: 0.6rem;
       font-size: 0.75rem;
       color: var(--muted);
       text-decoration: none;
@@ -937,8 +866,23 @@
     .hero3d-title { font-size: clamp(2.4rem, 9.5vw, 8rem); line-height: 0.95; letter-spacing: -0.035em; color: var(--white); }
     .hero3d-meta { color: rgba(236,236,236,0.7); }
   </style>
+  <link rel="canonical" href="https://snvpt.github.io/qallard/realestate.html" />
+  <meta name="theme-color" content="#161616" />
+  <link rel="stylesheet" href="site.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to the content</a>
+  <svg style="position:absolute; width:0; height:0; overflow:hidden" aria-hidden="true">
+    <defs>
+      <filter id="container-glass" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.05 0.05" numOctaves="1" seed="1" result="turbulence" />
+        <feGaussianBlur in="turbulence" stdDeviation="2" result="blurredNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="blurredNoise" scale="70" xChannelSelector="R" yChannelSelector="B" result="displaced" />
+        <feGaussianBlur in="displaced" stdDeviation="4" result="finalBlur" />
+        <feComposite in="finalBlur" in2="finalBlur" operator="over" />
+      </filter>
+    </defs>
+  </svg>
 
   <!-- Liquid glass distortion filter, used by .nav-cta -->
   <svg style="position:absolute; width:0; height:0; overflow:hidden" aria-hidden="true">
@@ -975,8 +919,9 @@
   </div>
 
   <!-- 3D Hero -->
+  <main id="main">
   <section class="hero3d" id="hero3d">
-    <img class="hero3d-img" src="Hero Header/hero-interior.jpg" alt="Coastal living room with a panoramic ocean view" />
+    <img class="hero3d-img" src="img/hero-header-hero-interior-1600.webp" width="1600" height="1067" fetchpriority="high" alt="Coastal living room with a panoramic ocean view" />
     <div class="hero3d-overlay">
       <h1 class="hero3d-title">Commissions</h1>
       <div class="hero3d-meta">Real estate and aerials, Santa Cruz County</div>
@@ -998,6 +943,8 @@
   </section>
 
   <!-- Footer -->
+</main>
+
   <footer>
     <span class="footer-copy">&#169; 2026 Quinn Allard. All rights reserved.</span>
     <ul class="footer-links">
@@ -1235,14 +1182,13 @@
       card.className = 'listing-card reveal' + (listingIdx % 2 === 1 ? ' reveal-delay-1' : '');
       card.setAttribute('role', 'button');
       card.setAttribute('tabindex', '0');
-      card.setAttribute('aria-label', `Open gallery for ${listing.subtitle} ${listing.name}`);
 
       card.innerHTML = `
         <div class="listing-cover-wrap">
           <img
             class="listing-cover"
             src="${encodeURI(listing.cover)}"
-            alt="${listing.subtitle} ${listing.name} — cover photo"
+            alt="${listing.subtitle} ${listing.name}, cover photo"
             loading="lazy"
           />
           <div class="listing-badge">${listing.photos.length} photos</div>
@@ -1476,148 +1422,5 @@
     }, { passive: true });
   </script>
 
-  <script>
-    // ── 3D Architectural wireframe hero ──
-    (function () {
-      const canvas = document.getElementById('reCanvas');
-      if (!canvas || typeof THREE === 'undefined') return;
-
-      const W = canvas.clientWidth, H = canvas.clientHeight;
-      const scene    = new THREE.Scene();
-      const cam      = new THREE.PerspectiveCamera(40, W / H, 0.1, 100);
-      cam.position.set(0, 1.2, 7);
-      cam.lookAt(0, 0.5, 0);
-
-      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-      renderer.setSize(W, H);
-      renderer.setClearColor(0x000000, 0);
-
-      const gold     = 0xc8a96e;
-      const goldDim  = 0x8a6f3e;
-      const lineMat  = new THREE.LineBasicMaterial({ color: gold,    transparent: true, opacity: 0.75 });
-      const lineDim  = new THREE.LineBasicMaterial({ color: goldDim, transparent: true, opacity: 0.35 });
-
-      function wireBox(w, h, d, mat) {
-        const geo  = new THREE.BoxGeometry(w, h, d);
-        const edge = new THREE.EdgesGeometry(geo);
-        return new THREE.LineSegments(edge, mat);
-      }
-
-      const group = new THREE.Group();
-
-      // Foundation slab
-      const slab = wireBox(3.2, 0.08, 2.2, lineDim);
-      slab.position.y = -0.94;
-      group.add(slab);
-
-      // Main walls
-      const walls = wireBox(3, 2, 2, lineMat);
-      group.add(walls);
-
-      // Roof peak — custom pyramid shape
-      const roofPts = [
-        new THREE.Vector3(-1.6, 0, -1.1),
-        new THREE.Vector3( 1.6, 0, -1.1),
-        new THREE.Vector3( 1.6, 0,  1.1),
-        new THREE.Vector3(-1.6, 0,  1.1),
-        new THREE.Vector3( 0,   1,  0  ),
-      ];
-      const roofEdges = [[0,1],[1,2],[2,3],[3,0],[0,4],[1,4],[2,4],[3,4]];
-      const roofPositions = [];
-      roofEdges.forEach(([a, b]) => {
-        roofPositions.push(roofPts[a].x, roofPts[a].y, roofPts[a].z);
-        roofPositions.push(roofPts[b].x, roofPts[b].y, roofPts[b].z);
-      });
-      const roofGeo = new THREE.BufferGeometry();
-      roofGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(roofPositions), 3));
-      const roof = new THREE.LineSegments(roofGeo, lineMat);
-      roof.position.y = 1;
-      group.add(roof);
-
-      // Windows (front face z = 1)
-      const winPositions = [];
-      [[-0.8, 0.2], [0.8, 0.2]].forEach(([x, y]) => {
-        const ww = 0.5, wh = 0.55;
-        const pts = [
-          [x-ww/2, y-wh/2, 1.01], [x+ww/2, y-wh/2, 1.01],
-          [x+ww/2, y+wh/2, 1.01], [x-ww/2, y+wh/2, 1.01],
-        ];
-        [[0,1],[1,2],[2,3],[3,0]].forEach(([a,b]) => {
-          winPositions.push(...pts[a], ...pts[b]);
-        });
-        // cross divider
-        winPositions.push(x, y-wh/2, 1.01, x, y+wh/2, 1.01);
-        winPositions.push(x-ww/2, y, 1.01, x+ww/2, y, 1.01);
-      });
-      const winGeo = new THREE.BufferGeometry();
-      winGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(winPositions), 3));
-      group.add(new THREE.LineSegments(winGeo, lineMat));
-
-      // Door
-      const doorPts = [[-0.22,-1,1.01],[0.22,-1,1.01],[0.22,-0.1,1.01],[-0.22,-0.1,1.01]];
-      const doorPos = [];
-      [[0,1],[1,2],[2,3],[3,0]].forEach(([a,b]) => doorPos.push(...doorPts[a], ...doorPts[b]));
-      const doorGeo = new THREE.BufferGeometry();
-      doorGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(doorPos), 3));
-      group.add(new THREE.LineSegments(doorGeo, lineMat));
-
-      // Chimney
-      const chimney = wireBox(0.3, 0.6, 0.3, lineDim);
-      chimney.position.set(0.7, 1.6, 0);
-      group.add(chimney);
-
-      // Garage/extension on left side
-      const garage = wireBox(1.2, 1.2, 2, lineDim);
-      garage.position.set(-2.1, -0.4, 0);
-      group.add(garage);
-
-      // Ground grid
-      const gridHelper = new THREE.GridHelper(12, 12, 0x1a1408, 0x111008);
-      gridHelper.position.y = -1;
-      scene.add(gridHelper);
-
-      // Particle field
-      const pCount = 280;
-      const pPos   = new Float32Array(pCount * 3);
-      for (let i = 0; i < pCount; i++) {
-        pPos[i*3]   = (Math.random() - 0.5) * 14;
-        pPos[i*3+1] = (Math.random() - 0.5) * 10;
-        pPos[i*3+2] = (Math.random() - 0.5) * 14;
-      }
-      const pGeo = new THREE.BufferGeometry();
-      pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-      const pMat = new THREE.PointsMaterial({ color: gold, size: 0.025, transparent: true, opacity: 0.35, depthWrite: false });
-      scene.add(new THREE.Points(pGeo, pMat));
-
-      group.position.set(0.8, 0, 0); // offset slightly left of center
-      scene.add(group);
-
-      // Mouse
-      let mx = 0, my = 0;
-      document.addEventListener('mousemove', e => {
-        mx = (e.clientX / window.innerWidth  - 0.5) * 2;
-        my = (e.clientY / window.innerHeight - 0.5) * 2;
-      });
-
-      window.addEventListener('resize', () => {
-        const w = canvas.clientWidth, h = canvas.clientHeight;
-        renderer.setSize(w, h);
-        cam.aspect = w / h;
-        cam.updateProjectionMatrix();
-      });
-
-      let t = 0;
-      function animate() {
-        requestAnimationFrame(animate);
-        t += 0.006;
-        group.rotation.y += (Math.sin(t * 0.18) * 0.4 - group.rotation.y) * 0.008;
-        group.rotation.x += (my * 0.06 - group.rotation.x) * 0.04;
-        group.rotation.y += mx * 0.0008;
-        renderer.render(scene, cam);
-      }
-      animate();
-    })();
-  </script>
 </body>
 </html>
